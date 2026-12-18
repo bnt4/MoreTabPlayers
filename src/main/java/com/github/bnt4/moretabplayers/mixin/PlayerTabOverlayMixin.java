@@ -14,9 +14,9 @@ public class PlayerTabOverlayMixin {
         return MoreTabPlayersClient.config.enabled ? Math.max(1, MoreTabPlayersClient.config.maxPlayers) : originalLimit;
     }
 
-    // PlayerTabOverlay defines a MAX_ROWS_PER_COL int as 20, but it is not used in extractRenderState?
-    // so int value 20 is modified directly in the extractRenderState method.
-    @ModifyConstant(method = "extractRenderState", constant = @Constant(intValue = 20))
+    // PlayerTabOverlay defines a MAX_ROWS_PER_COL int as 20, but it is not used in extractContents?
+    // so int value 20 is modified directly in the extractContents method.
+    @ModifyConstant(method = "extractContents", constant = @Constant(intValue = 20))
     private int modifyMaxPlayersPerColumn(int originalLimit) {
         return MoreTabPlayersClient.config.enabled ? Math.max(1, MoreTabPlayersClient.config.maxPlayersPerColumn) : originalLimit;
     }
